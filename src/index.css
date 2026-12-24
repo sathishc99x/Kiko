@@ -1,0 +1,659 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-kiko-purple: #5b21b6;
+  --color-kiko-purple-deep: #3b0764;
+  --color-kiko-purple-light: #7c3aed;
+  --color-kiko-lime: #d9f99d;
+  --color-kiko-yellow: #fde047;
+  --color-kiko-bg: #f8f7fc;
+  --color-kiko-surface: #ffffff;
+  --color-kiko-ink: #191622;
+  --color-kiko-muted: #777386;
+  --color-kiko-line: #e8e5f2;
+  --color-kiko-success: #16a34a;
+  --color-kiko-danger: #dc2626;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #f8f7fc;
+    color: #191622;
+    font-family: "Plus Jakarta Sans", "DM Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Smooth quick-commerce motion primitives (GPU-accelerated transform/opacity only) */
+@keyframes kiko-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kiko-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kiko-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes kiko-badge-pop {
+  0% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.28);
+  }
+  75% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes kiko-heart-burst {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.38) rotate(-8deg);
+  }
+  65% {
+    transform: scale(0.9) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes kiko-slide-fade {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes kiko-kenburns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.075);
+  }
+}
+
+@keyframes kiko-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes kiko-pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+@keyframes kiko-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes kiko-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes kiko-dock-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kiko-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes kiko-check-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes kiko-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-kiko-in {
+  animation: kiko-fade-up 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-kiko-stagger {
+  animation: kiko-stagger-in 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-kiko-drawer {
+  animation: kiko-slide-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-kiko-bounce {
+  animation: kiko-badge-pop 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-kiko-heart {
+  animation: kiko-heart-burst 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-kiko-slide {
+  animation: kiko-slide-fade 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-kiko-kenburns {
+  animation: kiko-kenburns 6s ease-out both;
+}
+
+.animate-kiko-float {
+  animation: kiko-float 4.2s ease-in-out infinite;
+}
+
+.animate-kiko-pulse-ring {
+  animation: kiko-pulse-ring 1.9s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.animate-kiko-progress {
+  transform-origin: left center;
+  animation: kiko-progress-fill 5.2s linear both;
+}
+
+.animate-kiko-marquee {
+  animation: kiko-marquee 26s linear infinite;
+}
+
+.kiko-marquee-wrap:hover .animate-kiko-marquee {
+  animation-play-state: paused;
+}
+
+.animate-kiko-dock {
+  animation: kiko-dock-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-kiko-modal {
+  animation: kiko-modal-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-kiko-check {
+  animation: kiko-check-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Stagger delays for crisp grid reveals */
+.stagger-1 { animation-delay: 35ms; }
+.stagger-2 { animation-delay: 75ms; }
+.stagger-3 { animation-delay: 115ms; }
+.stagger-4 { animation-delay: 155ms; }
+.stagger-5 { animation-delay: 195ms; }
+.stagger-6 { animation-delay: 235ms; }
+.stagger-7 { animation-delay: 275ms; }
+.stagger-8 { animation-delay: 315ms; }
+.stagger-9 { animation-delay: 355ms; }
+
+/* Premium tactile card & button hover polish */
+.kiko-card-lift {
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 220ms ease;
+}
+
+.kiko-card-lift:hover {
+  transform: translateY(-4px);
+  border-color: rgba(124, 58, 237, 0.38);
+  box-shadow: 0 16px 36px -14px rgba(91, 33, 182, 0.2), 0 4px 12px -4px rgba(25, 22, 34, 0.06);
+}
+
+.kiko-card-lift:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.kiko-btn-glow {
+  position: relative;
+  overflow: hidden;
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 200ms ease,
+              box-shadow 220ms ease;
+}
+
+.kiko-btn-glow:hover {
+  box-shadow: 0 10px 24px -8px rgba(91, 33, 182, 0.45);
+}
+
+.kiko-btn-glow:active {
+  transform: scale(0.96);
+}
+
+.kiko-btn-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.24) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.kiko-btn-glow:hover::after {
+  transform: translateX(120%);
+}
+
+.kiko-skeleton {
+  background: linear-gradient(90deg, #edeaf6 25%, #f7f5fc 50%, #edeaf6 75%);
+  background-size: 200% 100%;
+  animation: kiko-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes kiko-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kiko-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(36px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes kiko-toast-timer {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@keyframes kiko-price-pop {
+  0% { transform: scale(1); color: #191622; }
+  35% { transform: scale(1.12); color: #5b21b6; }
+  100% { transform: scale(1); color: #191622; }
+}
+
+@keyframes kiko-bar-shine {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(220%); }
+}
+
+@keyframes kiko-bag-catch {
+  0% { transform: scale(1, 1) rotate(0deg); }
+  22% { transform: scale(1.22, 0.78) rotate(-8deg); }
+  48% { transform: scale(0.92, 1.15) rotate(6deg); }
+  72% { transform: scale(1.06, 0.96) rotate(-3deg); }
+  100% { transform: scale(1, 1) rotate(0deg); }
+}
+
+@keyframes kiko-text-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes kiko-nav-pill {
+  from { opacity: 0; transform: scaleX(0.35); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes kiko-unlock-pop {
+  0% { transform: scale(0.96); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.animate-kiko-bag-catch {
+  animation: kiko-bag-catch 480ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-kiko-text-shimmer {
+  background-size: 220% auto;
+  animation: kiko-text-shimmer 5.5s ease-in-out infinite;
+}
+
+.animate-kiko-nav-pill {
+  animation: kiko-nav-pill 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-kiko-unlock-pop {
+  animation: kiko-unlock-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Soft luxury gleam sweep across product photography on hover */
+.kiko-photo-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.kiko-photo-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 70%
+  );
+  transform: translateX(-130%) skewX(-12deg);
+  transition: transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.group:hover .kiko-photo-shine::after {
+  transform: translateX(130%) skewX(-12deg);
+}
+
+/* Soft edge fade mask for marquee ticker */
+.kiko-marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Elevated category card hover border glow */
+.kiko-cat-card {
+  position: relative;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 260ms ease,
+              background-color 260ms ease;
+}
+
+.kiko-cat-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(124, 58, 237, 0.5);
+  background: linear-gradient(180deg, #ffffff 0%, #f4f0ff 100%);
+  box-shadow: 0 18px 34px -16px rgba(91, 33, 182, 0.32), 0 0 0 1px rgba(217, 249, 157, 0.65);
+}
+
+.kiko-cat-card:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+/* Subtle active highlight ring for products already in bag */
+.kiko-in-bag {
+  border-color: rgba(91, 33, 182, 0.42);
+  box-shadow: 0 10px 26px -14px rgba(91, 33, 182, 0.25), 0 0 0 1px rgba(217, 249, 157, 0.55);
+}
+
+.animate-kiko-backdrop {
+  animation: kiko-backdrop-in 220ms ease-out both;
+}
+
+.animate-kiko-toast {
+  animation: kiko-toast-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-kiko-toast-bar {
+  transform-origin: left center;
+  animation: kiko-toast-timer 3.8s linear both;
+}
+
+.animate-kiko-price-pop {
+  display: inline-block;
+  animation: kiko-price-pop 340ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.kiko-bar-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.kiko-bar-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: kiko-bar-shine 1.9s ease-in-out infinite;
+}
+
+.kiko-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 580ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 580ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.kiko-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes kiko-dock-glow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes kiko-pill-shine {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  38%, 100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+@keyframes kiko-thumb-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) translateY(6px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.1) translateY(-1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes kiko-bag-wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-12deg) scale(1.08);
+  }
+  45% {
+    transform: rotate(10deg) scale(1.08);
+  }
+  70% {
+    transform: rotate(-6deg);
+  }
+  85% {
+    transform: rotate(4deg);
+  }
+}
+
+.animate-kiko-dock-glow {
+  animation: kiko-dock-glow 3.4s ease-in-out infinite;
+}
+
+.animate-kiko-thumb-pop {
+  animation: kiko-thumb-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-kiko-bag-wiggle {
+  animation: kiko-bag-wiggle 680ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.kiko-pill-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.kiko-pill-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 48%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+  animation: kiko-pill-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-kiko-in,
+  .animate-kiko-stagger,
+  .animate-kiko-drawer,
+  .animate-kiko-bounce,
+  .animate-kiko-bag-catch,
+  .animate-kiko-heart,
+  .animate-kiko-slide,
+  .animate-kiko-kenburns,
+  .animate-kiko-float,
+  .animate-kiko-pulse-ring,
+  .animate-kiko-progress,
+  .animate-kiko-marquee,
+  .animate-kiko-dock,
+  .animate-kiko-dock-glow,
+  .animate-kiko-thumb-pop,
+  .animate-kiko-bag-wiggle,
+  .animate-kiko-modal,
+  .animate-kiko-check,
+  .animate-kiko-backdrop,
+  .animate-kiko-toast,
+  .animate-kiko-toast-bar,
+  .animate-kiko-price-pop,
+  .animate-kiko-text-shimmer,
+  .animate-kiko-nav-pill,
+  .animate-kiko-unlock-pop,
+  .kiko-bar-shine::after,
+  .kiko-pill-shine::after,
+  .kiko-photo-shine::after,
+  .kiko-skeleton {
+    animation: none !important;
+  }
+  .kiko-card-lift,
+  .kiko-cat-card,
+  .kiko-btn-glow,
+  .kiko-btn-glow::after,
+  .kiko-photo-shine::after,
+  .kiko-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Senior / Easy Mode accessibility scaling */
+.kiko-senior-mode {
+  font-size: 112.5%;
+}
+.kiko-senior-mode button,
+.kiko-senior-mode input,
+.kiko-senior-mode select {
+  min-height: 44px;
+}
+.kiko-senior-mode p,
+.kiko-senior-mode span,
+.kiko-senior-mode label {
+  letter-spacing: 0.005em;
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "KIKO",
+  "description": "Everything You Need. Delivered. A unified multi-category smart delivery platform connecting customers, local stores, delivery partners, and administrators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
